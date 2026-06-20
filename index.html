@@ -1,0 +1,997 @@
+<!-- AI × 認知オフローディング インフォグラフィック -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思考を、どこまで手放すか — AIと認知オフローディング</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink-900:#0A0C20;
+  --ink-850:#0E1129;
+  --ink-800:#121633;
+  --ink-700:#1A1F44;
+  --ink-600:#262C5B;
+  --paper:#F2ECDD;
+  --paper-2:#EBE3D0;
+  --paper-card:#FBF8EF;
+  --on-paper:#1A1C30;
+  --on-paper-soft:#54506A;
+  --amber:#F0B454;
+  --amber-deep:#E0973A;
+  --amber-soft:#F6CF93;
+  --teal:#45D7C9;
+  --teal-deep:#2BB6A9;
+  --coral:#EC7A60;
+  --coral-soft:#F2A593;
+  --white:#F4F1FA;
+  --lav:#A9A7CE;
+  --lav-dim:#6F6E96;
+  --line:rgba(169,167,206,.16);
+  --line-strong:rgba(169,167,206,.30);
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink-900);
+  color:var(--white);
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.85;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.jp-serif{font-family:"Shippori Mincho B1","Zen Kaku Gothic New",serif;}
+.mono{font-family:"Space Grotesk",monospace;font-feature-settings:"tnum";}
+
+/* progress bar */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;z-index:99;
+  background:linear-gradient(90deg,var(--amber),var(--teal));
+  box-shadow:0 0 18px rgba(69,215,201,.5);
+  transition:width .1s linear;
+}
+
+/* layout primitives */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+section{position:relative;padding:clamp(74px,11vw,140px) 0;}
+.divline{height:1px;background:var(--line);max-width:var(--maxw);margin:0 auto;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.7em;
+  font-family:"Space Grotesk",sans-serif;font-weight:600;
+  font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 1.4rem;
+}
+.eyebrow .no{
+  font-size:.72rem;color:var(--lav-dim);letter-spacing:.18em;
+}
+.eyebrow .tick{width:30px;height:1px;background:var(--teal);opacity:.6;display:inline-block;}
+
+h2.head{
+  font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:clamp(1.8rem,4.6vw,3.1rem);line-height:1.28;letter-spacing:.01em;
+  margin:0 0 1.1rem;
+}
+.lead{
+  font-size:clamp(1rem,1.7vw,1.16rem);color:var(--lav);
+  max-width:46ch;line-height:1.95;
+}
+.amber{color:var(--amber);}
+.teal{color:var(--teal);}
+.coral{color:var(--coral);}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:clamp(90px,12vw,140px) 0 clamp(60px,8vw,90px);
+  background:
+    radial-gradient(120% 90% at 78% 18%,rgba(69,215,201,.13),transparent 55%),
+    radial-gradient(110% 80% at 12% 88%,rgba(240,180,84,.12),transparent 52%),
+    var(--ink-900);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);
+  align-items:center;width:100%;
+}
+.hero-tag{
+  font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--lav);
+  display:flex;align-items:center;gap:.8em;margin-bottom:2rem;
+}
+.hero-tag b{color:var(--amber);font-weight:600;}
+.hero-tag .sep{color:var(--lav-dim);}
+.hero h1{
+  font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.18;letter-spacing:.02em;
+  margin:0 0 1.8rem;
+}
+.hero h1 .out{
+  color:transparent;-webkit-text-stroke:1.4px var(--amber-soft);
+  text-stroke:1.4px var(--amber-soft);
+}
+.hero-thesis{
+  font-size:clamp(1.02rem,1.8vw,1.22rem);line-height:2;color:var(--lav);
+  max-width:42ch;border-left:2px solid var(--line-strong);
+  padding-left:1.4rem;margin:0 0 2.2rem;
+}
+.hero-thesis em{font-style:normal;color:var(--white);font-weight:500;}
+.hero-foot{
+  display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.82rem;color:var(--lav-dim);
+  letter-spacing:.05em;
+}
+.hero-foot span{display:flex;align-items:center;gap:.5em;}
+.hero-foot .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);}
+.hero-foot .dot.a{background:var(--amber);}
+
+.hero-viz{width:100%;height:auto;max-width:480px;justify-self:end;}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-viz{max-width:380px;justify-self:center;order:-1;margin-bottom:.5rem;}
+  .hero-thesis{max-width:none;}
+}
+
+/* node pulse */
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.flowline{stroke-dasharray:3 7;animation:flow 1.6s linear infinite;}
+.nd{animation:pulse 3.4s ease-in-out infinite;}
+
+/* ============ generic cards on dark ============ */
+.card{
+  background:linear-gradient(160deg,var(--ink-700),var(--ink-800));
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(22px,3vw,32px);position:relative;overflow:hidden;
+}
+.card:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(160deg,rgba(240,180,84,.22),transparent 40%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+
+/* ============ SECTION 1 : DEFINITION ============ */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:start;}
+.def-examples{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 0;}
+.chip{
+  font-size:.86rem;padding:.5em 1.1em;border-radius:100px;
+  border:1px solid var(--line-strong);color:var(--lav);
+  display:inline-flex;align-items:center;gap:.5em;
+}
+.chip .i{font-size:1rem;}
+.cost{
+  background:linear-gradient(150deg,var(--ink-700),var(--ink-850));
+  border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,34px);
+}
+.cost h4{font-family:"Shippori Mincho B1",serif;font-size:1.18rem;font-weight:700;margin:0 0 1.3rem;}
+.scale{display:flex;align-items:center;gap:1rem;margin:1.1rem 0;}
+.scale .label{font-size:.92rem;width:9.5em;flex:none;color:var(--lav);}
+.bar{flex:1;height:10px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden;position:relative;}
+.bar i{display:block;height:100%;border-radius:100px;}
+.bar .fa{background:linear-gradient(90deg,var(--amber-deep),var(--amber));width:85%;}
+.bar .fb{background:linear-gradient(90deg,var(--teal-deep),var(--teal));width:28%;}
+.cost .pick{margin-top:1.4rem;font-size:.95rem;color:var(--lav);}
+.cost .pick b{color:var(--teal);font-weight:700;}
+.turn{
+  margin-top:1.4rem;padding-top:1.3rem;border-top:1px dashed var(--line-strong);
+  font-size:.96rem;color:var(--white);
+}
+.turn b{color:var(--amber);}
+@media(max-width:780px){.def-grid{grid-template-columns:1fr;}}
+
+/* ============ SECTION 2 : THEORY ============ */
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,28px);}
+.theory-card h3{font-family:"Shippori Mincho B1",serif;font-size:1.35rem;font-weight:700;margin:0 0 .2rem;}
+.theory-card .en{font-family:"Space Grotesk",sans-serif;font-size:.78rem;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:1.1rem;}
+.theory-card .src{font-size:.82rem;color:var(--lav-dim);margin-top:1.2rem;font-family:"Space Grotesk",sans-serif;letter-spacing:.03em;}
+.theory-card p{margin:0;color:var(--lav);font-size:.98rem;}
+@media(max-width:780px){.theory-grid{grid-template-columns:1fr;}}
+
+/* ============ SECTION 3 : TYPES ============ */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.tcard{
+  background:linear-gradient(165deg,var(--ink-700),var(--ink-850));
+  border:1px solid var(--line);border-radius:16px;padding:24px 22px;position:relative;
+  transition:transform .35s ease,border-color .35s ease;
+}
+.tcard:hover{transform:translateY(-5px);border-color:var(--line-strong);}
+.tcard .ico{font-size:1.7rem;display:block;margin-bottom:1rem;}
+.tcard h4{font-size:1.02rem;font-weight:700;margin:0 0 .5rem;line-height:1.5;}
+.tcard p{font-size:.84rem;color:var(--lav-dim);margin:0 0 1rem;line-height:1.7;}
+.tcard .ex{font-size:.8rem;color:var(--lav);border-top:1px solid var(--line);padding-top:.8rem;}
+.tcard.hot{border-color:rgba(236,122,96,.4);}
+.tcard.hot .ico{filter:drop-shadow(0 0 10px rgba(236,122,96,.5));}
+.tcard.hot .flag{
+  position:absolute;top:-1px;right:14px;font-size:.66rem;letter-spacing:.1em;
+  background:var(--coral);color:#2a0f08;font-weight:700;padding:.25em .7em;border-radius:0 0 7px 7px;
+  font-family:"Space Grotesk",sans-serif;
+}
+.types-note{margin-top:1.8rem;font-size:.98rem;color:var(--lav);max-width:60ch;}
+.types-note b{color:var(--coral);}
+.nb{white-space:nowrap;}
+@media(max-width:880px){.types{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.types{grid-template-columns:1fr;}}
+
+/* ============ SECTION 4 : EVIDENCE ============ */
+.ev-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;}
+.evidence{display:flex;flex-direction:column;gap:18px;}
+.ev{
+  display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(16px,2.2vw,34px);
+  background:linear-gradient(160deg,var(--ink-800),var(--ink-850));
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(24px,3vw,34px);align-items:center;position:relative;overflow:hidden;
+}
+.ev:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal);opacity:.7;}
+.ev.warn:before{background:var(--coral);}
+.ev.good:before{background:var(--amber);}
+.ev-stat{text-align:left;min-width:0;}
+.ev-stat .big{
+  font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(1.8rem,3.1vw,2.6rem);line-height:1;color:var(--white);
+  letter-spacing:-.025em;display:block;white-space:nowrap;}
+.ev-stat .big .u{
+  font-family:"Zen Kaku Gothic New",sans-serif;font-size:.46em;font-weight:700;
+  letter-spacing:.02em;margin-left:.12em;vertical-align:baseline;}
+.ev-stat .unit{font-size:.82rem;color:var(--lav-dim);letter-spacing:.06em;margin-top:.4rem;display:block;}
+.ev-body{min-width:0;}
+.ev-body h4{font-size:1.1rem;font-weight:700;margin:0 0 .55rem;line-height:1.5;}
+.ev-body p{margin:0;font-size:.94rem;color:var(--lav);line-height:1.85;}
+.ev-body .src{font-family:"Space Grotesk",sans-serif;font-size:.74rem;letter-spacing:.05em;color:var(--lav-dim);margin-top:.9rem;text-transform:uppercase;}
+.ev-body .hl{color:var(--coral);font-weight:500;}
+.ev.good .ev-body .hl{color:var(--amber);}
+
+/* mini bars for anthropic */
+.usebars{display:flex;flex-direction:column;gap:.55rem;margin:.9rem 0 0;max-width:320px;}
+.ub{display:flex;align-items:center;gap:.7rem;font-size:.82rem;}
+.ub .ubl{width:3.5em;color:var(--lav);}
+.ub .ubt{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;}
+.ub .ubt i{display:block;height:100%;background:linear-gradient(90deg,var(--amber-deep),var(--amber-soft));border-radius:100px;}
+.ub .ubn{font-family:"Space Grotesk";font-weight:600;color:var(--white);width:2.6em;text-align:right;}
+
+/* correlation sketch */
+.corr{width:92px;height:62px;flex:none;}
+@media(max-width:680px){
+  .ev{grid-template-columns:1fr;gap:14px;}
+  .ev-stat{display:flex;align-items:baseline;gap:.6rem;}
+  .ev-stat .unit{margin-top:0;}
+}
+
+/* ============ SECTION 5 : CORE ============ */
+.core{
+  background:
+    radial-gradient(90% 120% at 100% 0%,rgba(236,122,96,.12),transparent 50%),
+    linear-gradient(180deg,var(--ink-850),var(--ink-900));
+}
+.core-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center;}
+.signs{display:flex;flex-direction:column;gap:14px;}
+.sign{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:rgba(236,122,96,.07);border:1px solid rgba(236,122,96,.22);
+  border-radius:14px;padding:18px 20px;
+}
+.sign .x{
+  flex:none;width:30px;height:30px;border-radius:9px;background:rgba(236,122,96,.16);
+  color:var(--coral);display:grid;place-items:center;font-weight:700;font-size:1rem;
+}
+.sign p{margin:0;font-size:.95rem;line-height:1.65;}
+.core blockquote{
+  margin:2rem 0 0;font-family:"Shippori Mincho B1",serif;font-weight:700;
+  font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.75;color:var(--white);
+}
+.core blockquote .u{color:var(--coral);}
+@media(max-width:820px){.core-grid{grid-template-columns:1fr;}}
+
+/* ============ SECTION 6 : RISK 3 LENS ============ */
+.lenses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.lens{
+  background:linear-gradient(170deg,var(--ink-700),var(--ink-850));
+  border:1px solid var(--line);border-radius:18px;padding:28px 26px;position:relative;
+}
+.lens .lh{display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem;}
+.lens .lring{
+  width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:1.2rem;
+  border:1.5px solid;
+}
+.lens.indiv .lring{border-color:var(--amber);color:var(--amber);background:rgba(240,180,84,.08);}
+.lens.org .lring{border-color:var(--teal);color:var(--teal);background:rgba(69,215,201,.08);}
+.lens.soc .lring{border-color:var(--coral);color:var(--coral);background:rgba(236,122,96,.08);}
+.lens h4{font-family:"Shippori Mincho B1",serif;font-size:1.2rem;font-weight:700;margin:0;}
+.lens h4 small{display:block;font-family:"Space Grotesk";font-size:.66rem;letter-spacing:.18em;color:var(--lav-dim);text-transform:uppercase;margin-top:.25rem;font-weight:500;}
+.lens ul{margin:0;padding:0;list-style:none;}
+.lens li{font-size:.9rem;color:var(--lav);padding:.5em 0 .5em 1.4em;position:relative;line-height:1.6;border-bottom:1px solid var(--line);}
+.lens li:last-child{border-bottom:none;}
+.lens li:before{content:"";position:absolute;left:0;top:.95em;width:6px;height:6px;border-radius:50%;}
+.lens.indiv li:before{background:var(--amber);}
+.lens.org li:before{background:var(--teal);}
+.lens.soc li:before{background:var(--coral);}
+@media(max-width:820px){.lenses{grid-template-columns:1fr;}}
+
+/* ============ SECTION 7 : CAUSES ============ */
+.causes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.cause{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:var(--ink-800);}
+.cause .ct{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;margin-bottom:1rem;}
+.cause .ct .e{font-size:1.3rem;}
+.cause .tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.cause .tags span{font-size:.8rem;padding:.4em .9em;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--lav);}
+.cause-foot{
+  margin-top:1.8rem;text-align:center;font-size:1.02rem;color:var(--white);
+  font-family:"Shippori Mincho B1",serif;font-weight:600;
+}
+.cause-foot b{color:var(--amber);}
+@media(max-width:820px){.causes{grid-template-columns:1fr;}}
+
+/* ============ SOLUTION (PAPER) ============ */
+.paper{background:var(--paper);color:var(--on-paper);}
+.paper .eyebrow{color:var(--teal-deep);}
+.paper .eyebrow .tick{background:var(--teal-deep);}
+.paper .eyebrow .no{color:var(--on-paper-soft);}
+.paper h2.head{color:var(--on-paper);}
+.paper .lead{color:var(--on-paper-soft);}
+.knife{
+  font-family:"Shippori Mincho B1",serif;font-size:clamp(1.05rem,2.2vw,1.35rem);
+  font-weight:600;line-height:1.8;max-width:54ch;margin:0 0 3rem;color:var(--on-paper);
+}
+.knife b{color:var(--amber-deep);}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.method{
+  background:var(--paper-card);border:1px solid rgba(26,28,48,.1);border-radius:18px;
+  padding:30px 28px;position:relative;box-shadow:0 14px 40px -28px rgba(26,28,48,.5);
+}
+.method .mno{
+  font-family:"Space Grotesk";font-weight:700;font-size:.9rem;color:var(--teal-deep);
+  letter-spacing:.1em;
+}
+.method h4{font-family:"Shippori Mincho B1",serif;font-size:1.25rem;font-weight:800;margin:.6rem 0 .8rem;color:var(--on-paper);}
+.method p{margin:0;font-size:.93rem;color:var(--on-paper-soft);line-height:1.8;}
+.method .tip{
+  margin-top:1.2rem;padding:.7em 1em;background:rgba(43,182,169,.1);border-radius:10px;
+  font-size:.85rem;color:var(--teal-deep);font-weight:700;
+}
+@media(max-width:820px){.methods{grid-template-columns:1fr;}}
+
+/* split table 任せる / 自分で */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:3rem;}
+.split-col{border-radius:18px;padding:28px 26px;}
+.split-col.ai{background:rgba(43,182,169,.1);border:1px solid rgba(43,182,169,.28);}
+.split-col.me{background:rgba(224,151,58,.12);border:1px solid rgba(224,151,58,.34);}
+.split-col h5{font-family:"Shippori Mincho B1",serif;font-size:1.1rem;font-weight:800;margin:0 0 .3rem;display:flex;align-items:center;gap:.5rem;}
+.split-col.ai h5{color:var(--teal-deep);}
+.split-col.me h5{color:var(--amber-deep);}
+.split-col .sub{font-size:.8rem;color:var(--on-paper-soft);margin-bottom:1.2rem;}
+.split-col ul{margin:0;padding-left:1.2em;}
+.split-col li{font-size:.92rem;color:var(--on-paper);margin-bottom:.5em;line-height:1.6;}
+@media(max-width:680px){.split{grid-template-columns:1fr;}}
+
+/* ============ IF-THEN ============ */
+.ifthen-wrap{background:var(--paper-2);color:var(--on-paper);}
+.ifthen-wrap .eyebrow{color:var(--teal-deep);}
+.ifthen-wrap .eyebrow .tick{background:var(--teal-deep);}
+.ifthen-wrap .eyebrow .no{color:var(--on-paper-soft);}
+.ifthen-wrap h2.head{color:var(--on-paper);}
+.ifthen-wrap .lead{color:var(--on-paper-soft);}
+.itcard{
+  background:var(--ink-850);border-radius:22px;padding:clamp(30px,4vw,48px);
+  color:var(--white);position:relative;overflow:hidden;margin-top:.5rem;
+  box-shadow:0 30px 60px -40px rgba(10,12,32,.8);
+}
+.itcard:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(80% 120% at 0% 0%,rgba(240,180,84,.16),transparent 55%),
+             radial-gradient(80% 120% at 100% 100%,rgba(69,215,201,.16),transparent 55%);
+}
+.itflow{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(16px,3vw,34px);align-items:center;}
+.itbox .k{font-family:"Space Grotesk";font-weight:700;letter-spacing:.18em;font-size:.85rem;margin-bottom:.7rem;}
+.itbox.if .k{color:var(--amber);}
+.itbox.then .k{color:var(--teal);}
+.itbox p{margin:0;font-family:"Shippori Mincho B1",serif;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;line-height:1.6;}
+.itarrow{font-size:1.8rem;color:var(--lav);opacity:.7;}
+.ittips{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.2rem;padding-top:2rem;border-top:1px solid var(--line);}
+.ittip{font-size:.9rem;color:var(--lav);line-height:1.7;}
+.ittip b{color:var(--white);font-weight:700;display:block;margin-bottom:.2rem;font-family:"Space Grotesk";font-size:.78rem;letter-spacing:.1em;}
+@media(max-width:680px){
+  .itflow{grid-template-columns:1fr;text-align:center;}
+  .itarrow{transform:rotate(90deg);}
+  .ittips{grid-template-columns:1fr;}
+}
+
+/* ============ CONCLUSION ============ */
+.concl{
+  background:
+    radial-gradient(100% 90% at 50% 0%,rgba(240,180,84,.1),transparent 55%),
+    var(--ink-900);
+  text-align:center;
+}
+.concl .big-q{
+  font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.4;margin:0 auto 2rem;max-width:18ch;
+}
+.concl .big-q .strike{position:relative;color:var(--lav-dim);}
+.concl .big-q .strike:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:3px;background:var(--coral);transform:rotate(-3deg);}
+.concl .big-q .ans{color:var(--amber);white-space:nowrap;}
+.concl-lead{max-width:50ch;margin:0 auto 3rem;color:var(--lav);font-size:clamp(1rem,1.7vw,1.15rem);line-height:2;}
+.concl-lead b{color:var(--white);font-weight:500;}
+.merge{
+  max-width:760px;margin:0 auto;background:linear-gradient(160deg,var(--ink-700),var(--ink-850));
+  border:1px solid var(--line);border-radius:20px;padding:clamp(26px,3.5vw,40px);
+  display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,30px);align-items:center;
+}
+.merge .m{text-align:center;}
+.merge .m .lbl{font-family:"Space Grotesk";font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lav-dim);margin-bottom:.7rem;}
+.merge .m .txt{font-family:"Shippori Mincho B1",serif;font-size:1.02rem;font-weight:700;line-height:1.6;}
+.merge .m.a .txt{color:var(--amber);}
+.merge .m.b .txt{color:var(--teal);}
+.merge .eq{font-family:"Space Grotesk";font-size:2rem;color:var(--white);}
+.merge-note{margin-top:1.6rem;font-size:.92rem;color:var(--lav);}
+@media(max-width:680px){.merge{grid-template-columns:1fr;}.merge .eq{transform:rotate(90deg);}}
+
+/* ============ REFERENCES ============ */
+.refs{background:var(--ink-850);}
+.ref-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:2rem;}
+.ref{font-size:.86rem;color:var(--lav);line-height:1.6;padding:.6em 0;border-bottom:1px solid var(--line);display:flex;gap:.9em;}
+.ref .rn{font-family:"Space Grotesk";color:var(--teal);font-weight:600;flex:none;}
+.ref b{color:var(--white);font-weight:500;}
+.ref-note{margin-top:2rem;font-size:.8rem;color:var(--lav-dim);line-height:1.8;max-width:80ch;}
+@media(max-width:780px){.ref-list{grid-template-columns:1fr;}}
+
+footer.foot{padding:3rem 0;text-align:center;color:var(--lav-dim);font-size:.82rem;}
+footer.foot .sig{font-family:"Shippori Mincho B1",serif;color:var(--lav);font-size:.95rem;margin-bottom:.5rem;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  .flowline,.nd{animation:none;}
+  html{scroll-behavior:auto;}
+}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px;}
+</style>
+
+<div class="progress" id="prog"></div>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tag"><b>学術研究</b><span class="sep">×</span><b>実践知</b><span class="sep">·</span>総まとめ</div>
+      <h1>思考を、<br>どこまで<br><span class="out">手放す</span>か。</h1>
+      <p class="hero-thesis">
+        AIへの認知オフローディングは「脅威か恩恵か」ではない。<br>
+        <em>何を手放し、何を自分で保つか</em> ——<br>そのすべては「設計」次第だ。
+      </p>
+      <div class="hero-foot">
+        <span><i class="dot a"></i>記憶・計算・判断の外部化</span>
+        <span><i class="dot"></i>AIで“考える頻度”を上げる</span>
+      </div>
+    </div>
+
+    <!-- Extended-mind signature visual -->
+    <svg class="hero-viz" viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="拡張する心：頭の中の思考が境界を越えてAIへ流れ出す図">
+      <defs>
+        <radialGradient id="mindglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F0B454" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#F0B454" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="aiglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#45D7C9" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#45D7C9" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cross" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F0B454"/>
+          <stop offset="100%" stop-color="#45D7C9"/>
+        </linearGradient>
+      </defs>
+
+      <!-- mind field -->
+      <circle cx="150" cy="190" r="155" fill="url(#mindglow)"/>
+      <!-- boundary -->
+      <line x1="300" y1="40" x2="300" y2="340" stroke="#A9A7CE" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="2 8"/>
+      <text x="150" y="350" text-anchor="middle" fill="#A9A7CE" font-size="13" font-family="'Zen Kaku Gothic New',sans-serif" letter-spacing="2">頭の中</text>
+      <text x="380" y="350" text-anchor="middle" fill="#45D7C9" font-size="13" font-family="'Zen Kaku Gothic New',sans-serif" letter-spacing="2">外部 ・ AI</text>
+
+      <!-- internal neural network -->
+      <g stroke="#F6CF93" stroke-opacity=".5" stroke-width="1.2">
+        <line x1="110" y1="120" x2="170" y2="160"/>
+        <line x1="170" y1="160" x2="120" y2="220"/>
+        <line x1="120" y1="220" x2="190" y2="250"/>
+        <line x1="170" y1="160" x2="230" y2="190"/>
+        <line x1="190" y1="250" x2="230" y2="190"/>
+        <line x1="110" y1="120" x2="80" y2="200"/>
+        <line x1="80" y1="200" x2="120" y2="220"/>
+      </g>
+      <g fill="#F0B454">
+        <circle class="nd" cx="110" cy="120" r="6" style="animation-delay:0s"/>
+        <circle class="nd" cx="170" cy="160" r="8" style="animation-delay:.4s"/>
+        <circle class="nd" cx="120" cy="220" r="5" style="animation-delay:.8s"/>
+        <circle class="nd" cx="190" cy="250" r="6" style="animation-delay:1.2s"/>
+        <circle class="nd" cx="80" cy="200" r="5" style="animation-delay:1.6s"/>
+        <circle class="nd" cx="230" cy="190" r="7" style="animation-delay:.6s"/>
+      </g>
+
+      <!-- crossing flow lines (offloading) -->
+      <g fill="none" stroke="url(#cross)" stroke-width="2">
+        <path class="flowline" d="M230 190 C 280 175, 330 165, 372 175"/>
+        <path class="flowline" d="M190 250 C 270 250, 330 240, 372 200" style="animation-delay:.5s"/>
+        <path class="flowline" d="M170 160 C 270 130, 330 150, 372 160" style="animation-delay:.9s"/>
+      </g>
+
+      <!-- AI node -->
+      <circle cx="385" cy="180" r="60" fill="url(#aiglow)"/>
+      <g transform="translate(385,180)">
+        <path d="M0 -26 L22.5 -13 L22.5 13 L0 26 L-22.5 13 L-22.5 -13 Z" fill="none" stroke="#45D7C9" stroke-width="2"/>
+        <text x="0" y="6" text-anchor="middle" fill="#45D7C9" font-size="16" font-weight="700" font-family="'Space Grotesk',sans-serif">AI</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 1. DEFINITION ===================== -->
+<section>
+  <div class="wrap def-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">01</span><span class="tick"></span>認知オフローディングとは</div>
+      <h2 class="head">記憶も判断も、<br>“外”に預ける。</h2>
+      <p class="lead">
+        記憶・計算・問題解決といった認知作業の一部を、外部の道具やAIに委ねること。脳内の認知負荷を軽くする、ごく自然なふるまいだ。
+      </p>
+      <div class="def-examples">
+        <span class="chip"><span class="i">🧮</span>電卓</span>
+        <span class="chip"><span class="i">🗺️</span>地図アプリ</span>
+        <span class="chip"><span class="i">📇</span>電話帳</span>
+        <span class="chip"><span class="i">📸</span>カメラ</span>
+      </div>
+      <p class="lead" style="margin-top:1.4rem;font-size:.97rem;">
+        昔は電話番号を暗記していた。いまは外部に預け、覚えなくなった。外部への委託は、記憶のあり方そのものを変える。
+      </p>
+    </div>
+
+    <div class="cost reveal">
+      <h4>人は、いつも“楽な方”を選ぶ</h4>
+      <div class="scale">
+        <span class="label">頭で覚えるコスト</span>
+        <span class="bar"><i class="fa"></i></span>
+      </div>
+      <div class="scale">
+        <span class="label teal" style="color:var(--teal)">外部に委ねるコスト</span>
+        <span class="bar"><i class="fb"></i></span>
+      </div>
+      <p class="pick">2つのコストを天秤にかけ、<b>軽い方</b>へ流れる。</p>
+      <p class="turn"><b>転換点 ——</b> 生成AIは、この“外注コスト”を極端に押し下げた。だから決定的に新しい。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 2. THEORY ===================== -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">02</span><span class="tick"></span>理論的背景</div>
+      <h2 class="head">「心」は、頭蓋骨の<br>内側で完結しない。</h2>
+    </div>
+    <div class="theory-grid" style="margin-top:2.6rem;">
+      <div class="card theory-card reveal">
+        <h3>拡張認知</h3>
+        <div class="en">Extended Mind</div>
+        <p>認知は脳内だけで完結しない。外部ツールも思考プロセスの一部として機能しうる——「心」が身体の外へ拡張するという見方。</p>
+        <div class="src">Clark &amp; Chalmers / 1998</div>
+      </div>
+      <div class="card theory-card reveal">
+        <h3>分散認知</h3>
+        <div class="en">Distributed Cognition</div>
+        <p>認知は個人の頭の中だけでなく、人・道具・環境からなるシステム全体に分散している。思考は“ひとり”では完結しない。</p>
+        <div class="src">Edwin Hutchins / 1995</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 3. TYPES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">03</span><span class="tick"></span>4つの分類</div>
+      <h2 class="head">何を外部化するか。</h2>
+    </div>
+    <div class="types" style="margin-top:2.6rem;">
+      <div class="tcard reveal">
+        <span class="ico">📝</span>
+        <h4>外部記憶</h4>
+        <p>記憶を外部媒体に保存する</p>
+        <div class="ex">例：メモ、スマホのカレンダー</div>
+      </div>
+      <div class="tcard reveal">
+        <span class="ico">🧮</span>
+        <h4>計算</h4>
+        <p>計算処理を外部化する</p>
+        <div class="ex">例：電卓、表計算ソフト</div>
+      </div>
+      <div class="tcard reveal">
+        <span class="ico">🧭</span>
+        <h4>知覚・空間</h4>
+        <p>空間認識や知覚作業を外部化する</p>
+        <div class="ex">例：地図、GPS</div>
+      </div>
+      <div class="tcard hot reveal">
+        <span class="flag">AIで急拡大</span>
+        <span class="ico">🧩</span>
+        <h4>問題解決</h4>
+        <p>推論や判断の一部を外部化する</p>
+        <div class="ex">例：AI、チェックリスト</div>
+      </div>
+    </div>
+    <p class="types-note reveal">
+      これまでの外部化は主に<span class="nb">「記憶の補助」</span>だった。生成AIは<b><span class="nb">“問題解決＝判断”</span>まで外部化する</b>。ここが、これまでにない<span class="nb">新しい問題になる。</span>
+    </p>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 4. EVIDENCE ===================== -->
+<section>
+  <div class="wrap">
+    <div class="ev-head reveal">
+      <div>
+        <div class="eyebrow"><span class="no">04</span><span class="tick"></span>研究エビデンス</div>
+        <h2 class="head" style="margin-bottom:0;">成果は出る。<br>でも、育たない。</h2>
+      </div>
+      <p class="lead" style="max-width:34ch;">近年の実証研究が示すのは、共通したひとつのパターン——「考える工程」の消失だ。</p>
+    </div>
+
+    <div class="evidence">
+      <!-- A -->
+      <div class="ev warn reveal">
+        <div class="ev-stat">
+          <span class="big mono">117<span class="u">名</span></span>
+          <span class="unit">を対象とした実験</span>
+        </div>
+        <div class="ev-body">
+          <h4>メタ認知的怠惰 <span style="color:var(--lav-dim);font-weight:400;font-size:.85rem;">Metacognitive Laziness</span></h4>
+          <p>ChatGPT使用群は、思考プロセスをAIに委ね、文章の<span class="hl">合成・分析・自己調整への直接的な関与が減少</span>。成果物は出せても、知的成長を支える“考える工程”が抜け落ちる。</p>
+          <div class="src">Fan et al. 2024 · British Journal of Educational Technology</div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="ev warn reveal">
+        <div class="ev-stat" style="display:flex;align-items:center;gap:1rem;">
+          <div>
+            <span class="big mono">666<span class="u">名</span></span>
+            <span class="unit">混合手法研究</span>
+          </div>
+          <svg class="corr" viewBox="0 0 120 80" aria-hidden="true">
+            <line x1="12" y1="68" x2="112" y2="68" stroke="#6F6E96" stroke-width="1"/>
+            <line x1="12" y1="68" x2="12" y2="6" stroke="#6F6E96" stroke-width="1"/>
+            <line x1="16" y1="16" x2="108" y2="62" stroke="#EC7A60" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="22" r="2.5" fill="#EC7A60"/><circle cx="44" cy="30" r="2.5" fill="#EC7A60"/>
+            <circle cx="58" cy="44" r="2.5" fill="#EC7A60"/><circle cx="80" cy="50" r="2.5" fill="#EC7A60"/>
+            <circle cx="98" cy="60" r="2.5" fill="#EC7A60"/>
+          </svg>
+        </div>
+        <div class="ev-body">
+          <h4>AI利用と批判的思考の<span class="hl">負の相関</span></h4>
+          <p>AI利用頻度が高いほど批判的思考能力が低下するという有意な負の相関。媒介要因は認知オフローディングの増大で、効果は<span class="hl">若年層でより顕著</span>。AIを信頼する人ほど、批判的に考える回数が少ない。</p>
+          <div class="src">Gerlich 2025 · Societies ／ CMU</div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="ev warn reveal">
+        <div class="ev-stat">
+          <span class="big mono">↓</span>
+          <span class="unit">記憶テストの成績</span>
+        </div>
+        <div class="ev-body">
+          <h4>記憶も能力も、残らない</h4>
+          <p>AI利用を増やすと目の前の課題は早く正確に終わる。しかしその後の記憶テストでは成績が下がり、“経験”にならない。外部依存は単語だけでなく<span class="hl">カテゴリーや関連性といった概念の記憶まで奪う</span>。</p>
+          <div class="src">Glasgow 大学 ／ Hebrew 大学</div>
+        </div>
+      </div>
+
+      <!-- D -->
+      <div class="ev reveal">
+        <div class="ev-stat">
+          <span class="big mono">575,000<span class="u">件</span></span>
+          <span class="unit">の学生利用を分析</span>
+        </div>
+        <div class="ev-body">
+          <h4>高次機能こそ、AIに委ねている</h4>
+          <p>学生はClaudeを主に「創造」と「分析」に使用。いずれもBloomのタクソノミーで<span class="hl" style="color:var(--amber)">最も高次の認知機能</span>にあたる。約半数の場面で「直接の答え」を求める傾向も。基盤スキルの土台が育たない懸念がある。</p>
+          <div class="usebars">
+            <div class="ub"><span class="ubl">創造</span><span class="ubt"><i style="width:80%"></i></span><span class="ubn">40%</span></div>
+            <div class="ub"><span class="ubl">分析</span><span class="ubt"><i style="width:60%"></i></span><span class="ubn">30%</span></div>
+          </div>
+          <div class="src">Anthropic 2025 · How university students use Claude</div>
+        </div>
+      </div>
+
+      <!-- E -->
+      <div class="ev good reveal">
+        <div class="ev-stat">
+          <span class="big mono">✓</span>
+          <span class="unit">設計で依存は減らせる</span>
+        </div>
+        <div class="ev-body">
+          <h4>解決策も、研究が示している</h4>
+          <p>AIに先に自力で答えさせてから説明を出す<span class="hl">「認知矯正」</span>が過剰依存を減らす。「比較・正当化・修正」を求める構造化タスクは、メタ認知や論証推論に効果あり。一方、要約やエッセイ執筆など非構造化された使い方は表面的な関与を増やす。</p>
+          <div class="src">Harvard ほか</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. CORE ===================== -->
+<section class="core">
+  <div class="wrap core-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">05</span><span class="tick"></span>AI依存の核心</div>
+      <h2 class="head">問題は「使うこと」<br>ではない。</h2>
+      <p class="lead">
+        危険なのは、AIを使うこと自体ではなく——<span class="coral">確かめる・知識を繋ぐ・覚える</span>を怠ること。これが「校正できない依存状態」だ。
+      </p>
+      <blockquote>
+        AIの答えをそのまま採用せず、<br>自分の考えと合わせて<span class="u">仮説を立て、判断し直す</span>。
+      </blockquote>
+    </div>
+    <div class="signs reveal">
+      <div class="sign"><span class="x">!</span><p>AIの答えを、自分の言葉で説明できない</p></div>
+      <div class="sign"><span class="x">!</span><p>検証や判断の工程を、飛ばしている</p></div>
+      <div class="sign"><span class="x">!</span><p>AIの出力に、人間が手を入れていない</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 6. RISK / 3 LENSES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">06</span><span class="tick"></span>3つの視点で見るリスク</div>
+      <h2 class="head">個人から、社会まで。</h2>
+    </div>
+    <div class="lenses" style="margin-top:2.6rem;">
+      <div class="lens indiv reveal">
+        <div class="lh"><div class="lring">👤</div><h4>個人<small>Individual</small></h4></div>
+        <ul>
+          <li>記憶力・発想力の低下</li>
+          <li>短期利益と引き換えの長期コスト</li>
+          <li>「能力の錯覚」— 流暢さを理解と誤認</li>
+          <li>高信頼ほど考えず、練習機会を失う</li>
+          <li>対人関係での強さ・魅力の低下</li>
+        </ul>
+      </div>
+      <div class="lens org reveal">
+        <div class="lh"><div class="lring">🏢</div><h4>組織<small>Organization</small></h4></div>
+        <ul>
+          <li>過剰依存と過小依存の両極</li>
+          <li>責任の蒸発 — 失敗をAIに転嫁</li>
+          <li>「誰が責任を持つか」が不明確</li>
+          <li>判断の記録がどこにあるか不明</li>
+          <li>誤った安心感だけが増える</li>
+        </ul>
+      </div>
+      <div class="lens soc reveal">
+        <div class="lh"><div class="lring">🌐</div><h4>社会<small>Society</small></h4></div>
+        <ul>
+          <li>情報操作のツールへの悪用</li>
+          <li>偽情報の氾濫（動画・音声・画像）</li>
+          <li>ネット情報全般が信じられなくなる</li>
+          <li>批判的思考の低下が波及</li>
+          <li>人がコントロールされやすくなる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ===================== 7. CAUSES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">07</span><span class="tick"></span>依存が起きる原因</div>
+      <h2 class="head">技術・環境・人間の<br>掛け算で起きる。</h2>
+    </div>
+    <div class="causes" style="margin-top:2.6rem;">
+      <div class="cause reveal">
+        <div class="ct"><span class="e">🧠</span>人間側</div>
+        <div class="tags">
+          <span>検証コストの回避</span><span>認知負荷</span><span>時間節約動機</span>
+          <span>メタ認知の弱さ</span><span>過信</span><span>知識不足</span>
+        </div>
+      </div>
+      <div class="cause reveal">
+        <div class="ct"><span class="e">🌪️</span>環境側</div>
+        <div class="tags">
+          <span>時間圧力</span><span>成果主義</span><span>タイパ重視</span><span>コスパ重視の風潮</span>
+        </div>
+      </div>
+      <div class="cause reveal">
+        <div class="ct"><span class="e">🤖</span>技術側</div>
+        <div class="tags">
+          <span>擬人化された出力</span><span>低摩擦・即答性</span><span>ハルシネーション</span><span>不明瞭な情報源</span>
+        </div>
+      </div>
+    </div>
+    <p class="cause-foot reveal">
+      依存は「めんどくさがり」から始まる。自分が丸投げしがちな<b>“依存スポット”</b>を知ることが、対策の第一歩。
+    </p>
+  </div>
+</section>
+
+<!-- ===================== 8. SOLUTION (PAPER) ===================== -->
+<section class="paper">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">08</span><span class="tick"></span>正しい使い方 — 設計的解決</div>
+      <h2 class="head">禁止ではなく、再設計。</h2>
+    </div>
+    <p class="knife reveal">
+      包丁を子供に使わせないのではなく、<b>使い方を教える</b>。対策は「やめる」ことではなく、システムと使い方をデザインし直すことにある。
+    </p>
+
+    <div class="methods">
+      <div class="method reveal">
+        <div class="mno">METHOD 01</div>
+        <h4>先に自力で答える</h4>
+        <p>AIに質問する前に、自分の仮説や答えを一行だけ書いてから送信する。思考の起点を、自分に残す。</p>
+        <div class="tip">→ 質問前に、自分の答えを一行</div>
+      </div>
+      <div class="method reveal">
+        <div class="mno">METHOD 02</div>
+        <h4>反証装置として使う</h4>
+        <p>出力を鵜呑みにせず、自分の意見にあえて反論させる討論相手にする。「超辛口モード」で批判的思考を鍛える。</p>
+        <div class="tip">→ AIに反論させる</div>
+      </div>
+      <div class="method reveal">
+        <div class="mno">METHOD 03</div>
+        <h4>ノーAIテスト</h4>
+        <p>学んだ内容をAIなしで思い出すクイズを行う。研究者名・大学名・キーワードを想起し、記憶の穴を確認する。</p>
+        <div class="tip">→ AIなしで思い出す</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="split-col ai reveal">
+        <h5>🤝 AIに任せてよい</h5>
+        <div class="sub">成長機会の少ない「成果作成」</div>
+        <ul>
+          <li>議事録の作成</li>
+          <li>定型的な作業の処理</li>
+          <li>下書き・たたき台づくり</li>
+        </ul>
+      </div>
+      <div class="split-col me reveal">
+        <h5>✍️ 自分でやるべき</h5>
+        <div class="sub">記憶・感情・論点と向き合う「能力向上」</div>
+        <ul>
+          <li>会議の重要ポイントの要約</li>
+          <li>メールの文面作成</li>
+          <li>企画案の壁打ち</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. IF-THEN ===================== -->
+<section class="ifthen-wrap">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">09</span><span class="tick"></span>習慣化 — イフゼンプラン</div>
+      <h2 class="head">意志力に、頼らない。</h2>
+      <p class="lead">特定の状況（If）で特定の行動（Then）を自動化する。意志の力ではなく“設計”で、習慣を定着させる手法。</p>
+    </div>
+
+    <div class="itcard reveal">
+      <div class="itflow">
+        <div class="itbox if">
+          <div class="k">IF（状況）</div>
+          <p>AIに質問を<br>送信しようとしたら</p>
+        </div>
+        <div class="itarrow">→</div>
+        <div class="itbox then">
+          <div class="k">THEN（行動）</div>
+          <p>送信する前に、<br>自分の答えを一行書く</p>
+        </div>
+      </div>
+      <div class="ittips">
+        <div class="ittip"><b>IF の設計</b>「時間・場所・直前のアクション」に紐づけ、毎日または週3回以上起きる状況を選ぶ。</div>
+        <div class="ittip"><b>THEN の設計</b>60秒以内で終わる小さな行動に。具体的な動詞で書き、体やイメージでリハーサルする。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. CONCLUSION ===================== -->
+<section class="concl">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="justify-content:center;"><span class="no">10</span><span class="tick"></span>結論</div>
+      <p class="big-q">
+        <span class="strike">脅威か、恩恵か。</span><br>ではなく、<span class="ans">設計次第。</span>
+      </p>
+      <p class="concl-lead">
+        頭を使わない作業は外注し、<b>考える工程と判断は自分で守る</b>。AI依存の本質は「考える工程を抜くこと」。正しい使い方とは、AIを使って<b>“考える頻度”を上げる</b>ことに他ならない。
+      </p>
+    </div>
+
+    <div class="merge reveal">
+      <div class="m a">
+        <div class="lbl">実践の経験則</div>
+        <div class="txt">先に自力で答えてから、AIに聞く</div>
+      </div>
+      <div class="eq">≡</div>
+      <div class="m b">
+        <div class="lbl">Harvard の研究</div>
+        <div class="txt">「認知矯正」が過剰依存を減らす</div>
+      </div>
+    </div>
+    <p class="merge-note reveal">経験則と研究知見が、同じ方向を指している。</p>
+  </div>
+</section>
+
+<!-- ===================== 11. REFERENCES ===================== -->
+<section class="refs">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="no">11</span><span class="tick"></span>参照文献</div>
+      <h2 class="head" style="font-size:clamp(1.5rem,3.4vw,2.2rem);">主な出典</h2>
+    </div>
+    <div class="ref-list reveal">
+      <div class="ref"><span class="rn">01</span><span><b>Clark, A., &amp; Chalmers, D. (1998).</b> The extended mind. <i>Analysis, 58</i>(1), 7–19.</span></div>
+      <div class="ref"><span class="rn">02</span><span><b>Hutchins, E. (1995).</b> Cognition in the Wild. MIT Press.</span></div>
+      <div class="ref"><span class="rn">03</span><span><b>Sparrow, Liu &amp; Wegner (2011).</b> Google effects on memory. <i>Science, 333</i>(6043), 776–778.</span></div>
+      <div class="ref"><span class="rn">04</span><span><b>Risko, E. F., &amp; Gilbert, S. J. (2016).</b> Cognitive offloading. <i>Trends in Cognitive Sciences, 20</i>(9).</span></div>
+      <div class="ref"><span class="rn">05</span><span><b>Grinschgl et al. (2021).</b> Consequences of cognitive offloading. <i>QJEP, 74</i>(9).</span></div>
+      <div class="ref"><span class="rn">06</span><span><b>Grinschgl &amp; Neubauer (2022).</b> Supporting cognition with modern technology. <i>Frontiers in AI, 5.</i></span></div>
+      <div class="ref"><span class="rn">07</span><span><b>Fan, Y., et al. (2024).</b> Beware of metacognitive laziness. <i>British Journal of Educational Technology.</i></span></div>
+      <div class="ref"><span class="rn">08</span><span><b>Gerlich, M. (2025).</b> AI tools in society. <i>Societies, 15</i>(1), 6.</span></div>
+      <div class="ref"><span class="rn">09</span><span><b>Anthropic (2025).</b> How university students use Claude（約575,000件の分析）.</span></div>
+    </div>
+    <p class="ref-note reveal">
+      ※ 実践パートで言及される各大学（スタンフォード、ハーバード、グラスゴー、ヘブライ大学、CMU 等）の研究は話者の解説に基づき、研究の傾向として整理しています。正確な書誌情報は各原典でのご確認を推奨します。「校正できない依存状態」は、元音声の「構成されない依存」という表記を、定義に基づき解釈・修正したものです。
+    </p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="sig">何をオフロードし、何を人間が保持するか。</div>
+  認知オフローディングに関する学術的解説と実践的コンテンツの統合まとめ
+</footer>
+
+<script>
+// progress bar
+const prog=document.getElementById('prog');
+const onScroll=()=>{
+  const h=document.documentElement;
+  const sc=(h.scrollTop)/(h.scrollHeight-h.clientHeight);
+  prog.style.width=(sc*100)+'%';
+};
+document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=Math.min((i%3)*0.08,0.16)+'s';
+  io.observe(el);
+});
+</script>
